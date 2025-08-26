@@ -1,0 +1,398 @@
+
+getppid_classic:     file format elf64-x86-64
+
+SYMBOL TABLE:
+0000000000000000 l    df *ABS*	0000000000000000              crt1.o
+000000000040039c l     O .note.ABI-tag	0000000000000020              __abi_tag
+0000000000000000 l    df *ABS*	0000000000000000              crtbegin.o
+0000000000401100 l     F .text	0000000000000000              deregister_tm_clones
+0000000000401130 l     F .text	0000000000000000              register_tm_clones
+0000000000401170 l     F .text	0000000000000000              __do_global_dtors_aux
+000000000040404c l     O .bss	0000000000000001              completed.0
+0000000000403df0 l     O .fini_array	0000000000000000              __do_global_dtors_aux_fini_array_entry
+00000000004011a0 l     F .text	0000000000000000              frame_dummy
+0000000000403de8 l     O .init_array	0000000000000000              __frame_dummy_init_array_entry
+0000000000000000 l    df *ABS*	0000000000000000              getppid_classic.c
+00000000004020e2 l     O .rodata	0000000000000005              __PRETTY_FUNCTION__.0
+0000000000000000 l    df *ABS*	0000000000000000              crtend.o
+0000000000402248 l     O .eh_frame	0000000000000000              __FRAME_END__
+0000000000000000 l    df *ABS*	0000000000000000              
+0000000000403df8 l     O .dynamic	0000000000000000              _DYNAMIC
+00000000004020f0 l       .eh_frame_hdr	0000000000000000              __GNU_EH_FRAME_HDR
+0000000000403fe8 l     O .got.plt	0000000000000000              _GLOBAL_OFFSET_TABLE_
+0000000000000000       F *UND*	0000000000000000              sym_elevate
+0000000000000000       F *UND*	0000000000000000              __libc_start_main@GLIBC_2.34
+0000000000404048  w      .data	0000000000000000              data_start
+0000000000000000       F *UND*	0000000000000000              puts@GLIBC_2.2.5
+00000000004011a6 g     F .text	0000000000000060              printGS
+000000000040404c g       .data	0000000000000000              _edata
+0000000000000000       F *UND*	0000000000000000              clock@GLIBC_2.2.5
+0000000000000000       F *UND*	0000000000000000              sym_get_fn_address
+0000000000401468 g     F .fini	0000000000000000              .hidden _fini
+0000000000000000       F *UND*	0000000000000000              printf@GLIBC_2.2.5
+0000000000000000       F *UND*	0000000000000000              __assert_fail@GLIBC_2.2.5
+0000000000404048 g       .data	0000000000000000              __data_start
+0000000000000000  w      *UND*	0000000000000000              __gmon_start__
+0000000000402008 g     O .rodata	0000000000000000              .hidden __dso_handle
+0000000000402000 g     O .rodata	0000000000000004              _IO_stdin_used
+0000000000000000       F *UND*	0000000000000000              sym_lower
+000000000040130f g     F .text	000000000000009b              bench_time_internal
+0000000000404050 g       .bss	0000000000000000              _end
+00000000004010f0 g     F .text	0000000000000005              .hidden _dl_relocate_static_pie
+00000000004010c0 g     F .text	0000000000000026              _start
+000000000040404c g       .bss	0000000000000000              __bss_start
+00000000004013aa g     F .text	00000000000000bb              main
+0000000000000000       F *UND*	0000000000000000              atoi@GLIBC_2.2.5
+0000000000000000       F *UND*	0000000000000000              getppid@GLIBC_2.2.5
+0000000000404050 g     O .data	0000000000000000              .hidden __TMC_END__
+000000000040127e g     F .text	0000000000000091              bench_time_elevated
+0000000000401000 g     F .init	0000000000000000              .hidden _init
+0000000000401206 g     F .text	0000000000000078              bench_time
+
+
+
+Disassembly of section .init:
+
+0000000000401000 <_init>:
+  401000:	f3 0f 1e fa          	endbr64
+  401004:	48 83 ec 08          	sub    $0x8,%rsp
+  401008:	48 8b 05 d1 2f 00 00 	mov    0x2fd1(%rip),%rax        # 403fe0 <__gmon_start__@Base>
+  40100f:	48 85 c0             	test   %rax,%rax
+  401012:	74 02                	je     401016 <_init+0x16>
+  401014:	ff d0                	call   *%rax
+  401016:	48 83 c4 08          	add    $0x8,%rsp
+  40101a:	c3                   	ret
+
+Disassembly of section .plt:
+
+0000000000401020 <sym_elevate@plt-0x10>:
+  401020:	ff 35 ca 2f 00 00    	push   0x2fca(%rip)        # 403ff0 <_GLOBAL_OFFSET_TABLE_+0x8>
+  401026:	ff 25 cc 2f 00 00    	jmp    *0x2fcc(%rip)        # 403ff8 <_GLOBAL_OFFSET_TABLE_+0x10>
+  40102c:	0f 1f 40 00          	nopl   0x0(%rax)
+
+0000000000401030 <sym_elevate@plt>:
+  401030:	ff 25 ca 2f 00 00    	jmp    *0x2fca(%rip)        # 404000 <sym_elevate@Base>
+  401036:	68 00 00 00 00       	push   $0x0
+  40103b:	e9 e0 ff ff ff       	jmp    401020 <_init+0x20>
+
+0000000000401040 <puts@plt>:
+  401040:	ff 25 c2 2f 00 00    	jmp    *0x2fc2(%rip)        # 404008 <puts@GLIBC_2.2.5>
+  401046:	68 01 00 00 00       	push   $0x1
+  40104b:	e9 d0 ff ff ff       	jmp    401020 <_init+0x20>
+
+0000000000401050 <clock@plt>:
+  401050:	ff 25 ba 2f 00 00    	jmp    *0x2fba(%rip)        # 404010 <clock@GLIBC_2.2.5>
+  401056:	68 02 00 00 00       	push   $0x2
+  40105b:	e9 c0 ff ff ff       	jmp    401020 <_init+0x20>
+
+0000000000401060 <sym_get_fn_address@plt>:
+  401060:	ff 25 b2 2f 00 00    	jmp    *0x2fb2(%rip)        # 404018 <sym_get_fn_address@Base>
+  401066:	68 03 00 00 00       	push   $0x3
+  40106b:	e9 b0 ff ff ff       	jmp    401020 <_init+0x20>
+
+0000000000401070 <printf@plt>:
+  401070:	ff 25 aa 2f 00 00    	jmp    *0x2faa(%rip)        # 404020 <printf@GLIBC_2.2.5>
+  401076:	68 04 00 00 00       	push   $0x4
+  40107b:	e9 a0 ff ff ff       	jmp    401020 <_init+0x20>
+
+0000000000401080 <__assert_fail@plt>:
+  401080:	ff 25 a2 2f 00 00    	jmp    *0x2fa2(%rip)        # 404028 <__assert_fail@GLIBC_2.2.5>
+  401086:	68 05 00 00 00       	push   $0x5
+  40108b:	e9 90 ff ff ff       	jmp    401020 <_init+0x20>
+
+0000000000401090 <sym_lower@plt>:
+  401090:	ff 25 9a 2f 00 00    	jmp    *0x2f9a(%rip)        # 404030 <sym_lower@Base>
+  401096:	68 06 00 00 00       	push   $0x6
+  40109b:	e9 80 ff ff ff       	jmp    401020 <_init+0x20>
+
+00000000004010a0 <atoi@plt>:
+  4010a0:	ff 25 92 2f 00 00    	jmp    *0x2f92(%rip)        # 404038 <atoi@GLIBC_2.2.5>
+  4010a6:	68 07 00 00 00       	push   $0x7
+  4010ab:	e9 70 ff ff ff       	jmp    401020 <_init+0x20>
+
+00000000004010b0 <getppid@plt>:
+  4010b0:	ff 25 8a 2f 00 00    	jmp    *0x2f8a(%rip)        # 404040 <getppid@GLIBC_2.2.5>
+  4010b6:	68 08 00 00 00       	push   $0x8
+  4010bb:	e9 60 ff ff ff       	jmp    401020 <_init+0x20>
+
+Disassembly of section .text:
+
+00000000004010c0 <_start>:
+  4010c0:	f3 0f 1e fa          	endbr64
+  4010c4:	31 ed                	xor    %ebp,%ebp
+  4010c6:	49 89 d1             	mov    %rdx,%r9
+  4010c9:	5e                   	pop    %rsi
+  4010ca:	48 89 e2             	mov    %rsp,%rdx
+  4010cd:	48 83 e4 f0          	and    $0xfffffffffffffff0,%rsp
+  4010d1:	50                   	push   %rax
+  4010d2:	54                   	push   %rsp
+  4010d3:	45 31 c0             	xor    %r8d,%r8d
+  4010d6:	31 c9                	xor    %ecx,%ecx
+  4010d8:	48 c7 c7 aa 13 40 00 	mov    $0x4013aa,%rdi
+  4010df:	ff 15 f3 2e 00 00    	call   *0x2ef3(%rip)        # 403fd8 <__libc_start_main@GLIBC_2.34>
+  4010e5:	f4                   	hlt
+  4010e6:	66 2e 0f 1f 84 00 00 	cs nopw 0x0(%rax,%rax,1)
+  4010ed:	00 00 00 
+
+00000000004010f0 <_dl_relocate_static_pie>:
+  4010f0:	f3 0f 1e fa          	endbr64
+  4010f4:	c3                   	ret
+  4010f5:	66 2e 0f 1f 84 00 00 	cs nopw 0x0(%rax,%rax,1)
+  4010fc:	00 00 00 
+  4010ff:	90                   	nop
+
+0000000000401100 <deregister_tm_clones>:
+  401100:	b8 50 40 40 00       	mov    $0x404050,%eax
+  401105:	48 3d 50 40 40 00    	cmp    $0x404050,%rax
+  40110b:	74 13                	je     401120 <deregister_tm_clones+0x20>
+  40110d:	b8 00 00 00 00       	mov    $0x0,%eax
+  401112:	48 85 c0             	test   %rax,%rax
+  401115:	74 09                	je     401120 <deregister_tm_clones+0x20>
+  401117:	bf 50 40 40 00       	mov    $0x404050,%edi
+  40111c:	ff e0                	jmp    *%rax
+  40111e:	66 90                	xchg   %ax,%ax
+  401120:	c3                   	ret
+  401121:	66 66 2e 0f 1f 84 00 	data16 cs nopw 0x0(%rax,%rax,1)
+  401128:	00 00 00 00 
+  40112c:	0f 1f 40 00          	nopl   0x0(%rax)
+
+0000000000401130 <register_tm_clones>:
+  401130:	be 50 40 40 00       	mov    $0x404050,%esi
+  401135:	48 81 ee 50 40 40 00 	sub    $0x404050,%rsi
+  40113c:	48 89 f0             	mov    %rsi,%rax
+  40113f:	48 c1 ee 3f          	shr    $0x3f,%rsi
+  401143:	48 c1 f8 03          	sar    $0x3,%rax
+  401147:	48 01 c6             	add    %rax,%rsi
+  40114a:	48 d1 fe             	sar    %rsi
+  40114d:	74 11                	je     401160 <register_tm_clones+0x30>
+  40114f:	b8 00 00 00 00       	mov    $0x0,%eax
+  401154:	48 85 c0             	test   %rax,%rax
+  401157:	74 07                	je     401160 <register_tm_clones+0x30>
+  401159:	bf 50 40 40 00       	mov    $0x404050,%edi
+  40115e:	ff e0                	jmp    *%rax
+  401160:	c3                   	ret
+  401161:	66 66 2e 0f 1f 84 00 	data16 cs nopw 0x0(%rax,%rax,1)
+  401168:	00 00 00 00 
+  40116c:	0f 1f 40 00          	nopl   0x0(%rax)
+
+0000000000401170 <__do_global_dtors_aux>:
+  401170:	f3 0f 1e fa          	endbr64
+  401174:	80 3d d1 2e 00 00 00 	cmpb   $0x0,0x2ed1(%rip)        # 40404c <completed.0>
+  40117b:	75 13                	jne    401190 <__do_global_dtors_aux+0x20>
+  40117d:	55                   	push   %rbp
+  40117e:	48 89 e5             	mov    %rsp,%rbp
+  401181:	e8 7a ff ff ff       	call   401100 <deregister_tm_clones>
+  401186:	c6 05 bf 2e 00 00 01 	movb   $0x1,0x2ebf(%rip)        # 40404c <completed.0>
+  40118d:	5d                   	pop    %rbp
+  40118e:	c3                   	ret
+  40118f:	90                   	nop
+  401190:	c3                   	ret
+  401191:	66 66 2e 0f 1f 84 00 	data16 cs nopw 0x0(%rax,%rax,1)
+  401198:	00 00 00 00 
+  40119c:	0f 1f 40 00          	nopl   0x0(%rax)
+
+00000000004011a0 <frame_dummy>:
+  4011a0:	f3 0f 1e fa          	endbr64
+  4011a4:	eb 8a                	jmp    401130 <register_tm_clones>
+
+00000000004011a6 <printGS>:
+  4011a6:	55                   	push   %rbp
+  4011a7:	48 89 e5             	mov    %rsp,%rbp
+  4011aa:	48 83 ec 20          	sub    $0x20,%rsp
+  4011ae:	b8 01 01 00 c0       	mov    $0xc0000101,%eax
+  4011b3:	89 c1                	mov    %eax,%ecx
+  4011b5:	0f 32                	rdmsr
+  4011b7:	89 45 fc             	mov    %eax,-0x4(%rbp)
+  4011ba:	89 55 f8             	mov    %edx,-0x8(%rbp)
+  4011bd:	8b 45 f8             	mov    -0x8(%rbp),%eax
+  4011c0:	48 c1 e0 20          	shl    $0x20,%rax
+  4011c4:	48 89 c2             	mov    %rax,%rdx
+  4011c7:	8b 45 fc             	mov    -0x4(%rbp),%eax
+  4011ca:	48 09 d0             	or     %rdx,%rax
+  4011cd:	48 89 45 f0          	mov    %rax,-0x10(%rbp)
+  4011d1:	48 8b 45 f0          	mov    -0x10(%rbp),%rax
+  4011d5:	48 89 c6             	mov    %rax,%rsi
+  4011d8:	bf 10 20 40 00       	mov    $0x402010,%edi
+  4011dd:	b8 00 00 00 00       	mov    $0x0,%eax
+  4011e2:	e8 89 fe ff ff       	call   401070 <printf@plt>
+  4011e7:	8c e8                	mov    %gs,%eax
+  4011e9:	48 89 45 e8          	mov    %rax,-0x18(%rbp)
+  4011ed:	48 8b 45 e8          	mov    -0x18(%rbp),%rax
+  4011f1:	48 89 c6             	mov    %rax,%rsi
+  4011f4:	bf 26 20 40 00       	mov    $0x402026,%edi
+  4011f9:	b8 00 00 00 00       	mov    $0x0,%eax
+  4011fe:	e8 6d fe ff ff       	call   401070 <printf@plt>
+  401203:	90                   	nop
+  401204:	c9                   	leave
+  401205:	c3                   	ret
+
+0000000000401206 <bench_time>:
+  401206:	55                   	push   %rbp
+  401207:	48 89 e5             	mov    %rsp,%rbp
+  40120a:	48 83 ec 30          	sub    $0x30,%rsp
+  40120e:	89 7d dc             	mov    %edi,-0x24(%rbp)
+  401211:	e8 3a fe ff ff       	call   401050 <clock@plt>
+  401216:	48 89 45 f0          	mov    %rax,-0x10(%rbp)
+  40121a:	c7 45 fc 00 00 00 00 	movl   $0x0,-0x4(%rbp)
+  401221:	eb 09                	jmp    40122c <bench_time+0x26>
+  401223:	e8 88 fe ff ff       	call   4010b0 <getppid@plt>
+  401228:	83 45 fc 01          	addl   $0x1,-0x4(%rbp)
+  40122c:	8b 45 fc             	mov    -0x4(%rbp),%eax
+  40122f:	3b 45 dc             	cmp    -0x24(%rbp),%eax
+  401232:	7c ef                	jl     401223 <bench_time+0x1d>
+  401234:	e8 17 fe ff ff       	call   401050 <clock@plt>
+  401239:	48 89 45 e8          	mov    %rax,-0x18(%rbp)
+  40123d:	48 8b 45 e8          	mov    -0x18(%rbp),%rax
+  401241:	48 2b 45 f0          	sub    -0x10(%rbp),%rax
+  401245:	66 0f ef c0          	pxor   %xmm0,%xmm0
+  401249:	f2 48 0f 2a c0       	cvtsi2sd %rax,%xmm0
+  40124e:	f2 0f 10 0d 92 0e 00 	movsd  0xe92(%rip),%xmm1        # 4020e8 <__PRETTY_FUNCTION__.0+0x6>
+  401255:	00 
+  401256:	f2 0f 5e c1          	divsd  %xmm1,%xmm0
+  40125a:	f2 0f 11 45 e0       	movsd  %xmm0,-0x20(%rbp)
+  40125f:	48 8b 45 e0          	mov    -0x20(%rbp),%rax
+  401263:	66 48 0f 6e c0       	movq   %rax,%xmm0
+  401268:	bf 42 20 40 00       	mov    $0x402042,%edi
+  40126d:	b8 01 00 00 00       	mov    $0x1,%eax
+  401272:	e8 f9 fd ff ff       	call   401070 <printf@plt>
+  401277:	b8 00 00 00 00       	mov    $0x0,%eax
+  40127c:	c9                   	leave
+  40127d:	c3                   	ret
+
+000000000040127e <bench_time_elevated>:
+  40127e:	55                   	push   %rbp
+  40127f:	48 89 e5             	mov    %rsp,%rbp
+  401282:	48 83 ec 30          	sub    $0x30,%rsp
+  401286:	89 7d dc             	mov    %edi,-0x24(%rbp)
+  401289:	e8 c2 fd ff ff       	call   401050 <clock@plt>
+  40128e:	48 89 45 f0          	mov    %rax,-0x10(%rbp)
+  401292:	b8 00 00 00 00       	mov    $0x0,%eax
+  401297:	e8 94 fd ff ff       	call   401030 <sym_elevate@plt>
+  40129c:	c7 45 fc 00 00 00 00 	movl   $0x0,-0x4(%rbp)
+  4012a3:	eb 0e                	jmp    4012b3 <bench_time_elevated+0x35>
+  4012a5:	e8 06 fe ff ff       	call   4010b0 <getppid@plt>
+  4012aa:	e8 f7 fe ff ff       	call   4011a6 <printGS>
+  4012af:	83 45 fc 01          	addl   $0x1,-0x4(%rbp)
+  4012b3:	8b 45 fc             	mov    -0x4(%rbp),%eax
+  4012b6:	3b 45 dc             	cmp    -0x24(%rbp),%eax
+  4012b9:	7c ea                	jl     4012a5 <bench_time_elevated+0x27>
+  4012bb:	b8 00 00 00 00       	mov    $0x0,%eax
+  4012c0:	e8 cb fd ff ff       	call   401090 <sym_lower@plt>
+  4012c5:	e8 86 fd ff ff       	call   401050 <clock@plt>
+  4012ca:	48 89 45 e8          	mov    %rax,-0x18(%rbp)
+  4012ce:	48 8b 45 e8          	mov    -0x18(%rbp),%rax
+  4012d2:	48 2b 45 f0          	sub    -0x10(%rbp),%rax
+  4012d6:	66 0f ef c0          	pxor   %xmm0,%xmm0
+  4012da:	f2 48 0f 2a c0       	cvtsi2sd %rax,%xmm0
+  4012df:	f2 0f 10 0d 01 0e 00 	movsd  0xe01(%rip),%xmm1        # 4020e8 <__PRETTY_FUNCTION__.0+0x6>
+  4012e6:	00 
+  4012e7:	f2 0f 5e c1          	divsd  %xmm1,%xmm0
+  4012eb:	f2 0f 11 45 e0       	movsd  %xmm0,-0x20(%rbp)
+  4012f0:	48 8b 45 e0          	mov    -0x20(%rbp),%rax
+  4012f4:	66 48 0f 6e c0       	movq   %rax,%xmm0
+  4012f9:	bf 42 20 40 00       	mov    $0x402042,%edi
+  4012fe:	b8 01 00 00 00       	mov    $0x1,%eax
+  401303:	e8 68 fd ff ff       	call   401070 <printf@plt>
+  401308:	b8 00 00 00 00       	mov    $0x0,%eax
+  40130d:	c9                   	leave
+  40130e:	c3                   	ret
+
+000000000040130f <bench_time_internal>:
+  40130f:	55                   	push   %rbp
+  401310:	48 89 e5             	mov    %rsp,%rbp
+  401313:	48 83 ec 40          	sub    $0x40,%rsp
+  401317:	89 7d cc             	mov    %edi,-0x34(%rbp)
+  40131a:	bf 51 20 40 00       	mov    $0x402051,%edi
+  40131f:	e8 3c fd ff ff       	call   401060 <sym_get_fn_address@plt>
+  401324:	48 89 45 f0          	mov    %rax,-0x10(%rbp)
+  401328:	e8 23 fd ff ff       	call   401050 <clock@plt>
+  40132d:	48 89 45 e8          	mov    %rax,-0x18(%rbp)
+  401331:	b8 00 00 00 00       	mov    $0x0,%eax
+  401336:	e8 f5 fc ff ff       	call   401030 <sym_elevate@plt>
+  40133b:	c7 45 fc 00 00 00 00 	movl   $0x0,-0x4(%rbp)
+  401342:	eb 0a                	jmp    40134e <bench_time_internal+0x3f>
+  401344:	48 8b 45 f0          	mov    -0x10(%rbp),%rax
+  401348:	ff d0                	call   *%rax
+  40134a:	83 45 fc 01          	addl   $0x1,-0x4(%rbp)
+  40134e:	8b 45 fc             	mov    -0x4(%rbp),%eax
+  401351:	3b 45 cc             	cmp    -0x34(%rbp),%eax
+  401354:	7c ee                	jl     401344 <bench_time_internal+0x35>
+  401356:	b8 00 00 00 00       	mov    $0x0,%eax
+  40135b:	e8 30 fd ff ff       	call   401090 <sym_lower@plt>
+  401360:	e8 eb fc ff ff       	call   401050 <clock@plt>
+  401365:	48 89 45 e0          	mov    %rax,-0x20(%rbp)
+  401369:	48 8b 45 e0          	mov    -0x20(%rbp),%rax
+  40136d:	48 2b 45 e8          	sub    -0x18(%rbp),%rax
+  401371:	66 0f ef c0          	pxor   %xmm0,%xmm0
+  401375:	f2 48 0f 2a c0       	cvtsi2sd %rax,%xmm0
+  40137a:	f2 0f 10 0d 66 0d 00 	movsd  0xd66(%rip),%xmm1        # 4020e8 <__PRETTY_FUNCTION__.0+0x6>
+  401381:	00 
+  401382:	f2 0f 5e c1          	divsd  %xmm1,%xmm0
+  401386:	f2 0f 11 45 d8       	movsd  %xmm0,-0x28(%rbp)
+  40138b:	48 8b 45 d8          	mov    -0x28(%rbp),%rax
+  40138f:	66 48 0f 6e c0       	movq   %rax,%xmm0
+  401394:	bf 42 20 40 00       	mov    $0x402042,%edi
+  401399:	b8 01 00 00 00       	mov    $0x1,%eax
+  40139e:	e8 cd fc ff ff       	call   401070 <printf@plt>
+  4013a3:	b8 00 00 00 00       	mov    $0x0,%eax
+  4013a8:	c9                   	leave
+  4013a9:	c3                   	ret
+
+00000000004013aa <main>:
+  4013aa:	55                   	push   %rbp
+  4013ab:	48 89 e5             	mov    %rsp,%rbp
+  4013ae:	48 83 ec 20          	sub    $0x20,%rsp
+  4013b2:	89 7d ec             	mov    %edi,-0x14(%rbp)
+  4013b5:	48 89 75 e0          	mov    %rsi,-0x20(%rbp)
+  4013b9:	48 8b 45 e0          	mov    -0x20(%rbp),%rax
+  4013bd:	48 83 c0 08          	add    $0x8,%rax
+  4013c1:	48 8b 00             	mov    (%rax),%rax
+  4013c4:	48 89 c7             	mov    %rax,%rdi
+  4013c7:	e8 d4 fc ff ff       	call   4010a0 <atoi@plt>
+  4013cc:	89 45 f8             	mov    %eax,-0x8(%rbp)
+  4013cf:	83 7d f8 00          	cmpl   $0x0,-0x8(%rbp)
+  4013d3:	7f 19                	jg     4013ee <main+0x44>
+  4013d5:	b9 e2 20 40 00       	mov    $0x4020e2,%ecx
+  4013da:	ba 6c 00 00 00       	mov    $0x6c,%edx
+  4013df:	be 63 20 40 00       	mov    $0x402063,%esi
+  4013e4:	bf 7d 20 40 00       	mov    $0x40207d,%edi
+  4013e9:	e8 92 fc ff ff       	call   401080 <__assert_fail@plt>
+  4013ee:	83 7d ec 02          	cmpl   $0x2,-0x14(%rbp)
+  4013f2:	74 19                	je     40140d <main+0x63>
+  4013f4:	b9 e2 20 40 00       	mov    $0x4020e2,%ecx
+  4013f9:	ba 6d 00 00 00       	mov    $0x6d,%edx
+  4013fe:	be 63 20 40 00       	mov    $0x402063,%esi
+  401403:	bf 88 20 40 00       	mov    $0x402088,%edi
+  401408:	e8 73 fc ff ff       	call   401080 <__assert_fail@plt>
+  40140d:	c7 45 fc 00 00 00 00 	movl   $0x0,-0x4(%rbp)
+  401414:	eb 04                	jmp    40141a <main+0x70>
+  401416:	83 45 fc 01          	addl   $0x1,-0x4(%rbp)
+  40141a:	8b 45 fc             	mov    -0x4(%rbp),%eax
+  40141d:	3b 45 f8             	cmp    -0x8(%rbp),%eax
+  401420:	7c f4                	jl     401416 <main+0x6c>
+  401422:	bf 92 20 40 00       	mov    $0x402092,%edi
+  401427:	e8 14 fc ff ff       	call   401040 <puts@plt>
+  40142c:	8b 45 f8             	mov    -0x8(%rbp),%eax
+  40142f:	89 c7                	mov    %eax,%edi
+  401431:	e8 d0 fd ff ff       	call   401206 <bench_time>
+  401436:	bf ab 20 40 00       	mov    $0x4020ab,%edi
+  40143b:	e8 00 fc ff ff       	call   401040 <puts@plt>
+  401440:	8b 45 f8             	mov    -0x8(%rbp),%eax
+  401443:	89 c7                	mov    %eax,%edi
+  401445:	e8 34 fe ff ff       	call   40127e <bench_time_elevated>
+  40144a:	bf c5 20 40 00       	mov    $0x4020c5,%edi
+  40144f:	e8 ec fb ff ff       	call   401040 <puts@plt>
+  401454:	8b 45 f8             	mov    -0x8(%rbp),%eax
+  401457:	89 c7                	mov    %eax,%edi
+  401459:	e8 b1 fe ff ff       	call   40130f <bench_time_internal>
+  40145e:	b8 00 00 00 00       	mov    $0x0,%eax
+  401463:	c9                   	leave
+  401464:	c3                   	ret
+
+Disassembly of section .fini:
+
+0000000000401468 <_fini>:
+  401468:	f3 0f 1e fa          	endbr64
+  40146c:	48 83 ec 08          	sub    $0x8,%rsp
+  401470:	48 83 c4 08          	add    $0x8,%rsp
+  401474:	c3                   	ret

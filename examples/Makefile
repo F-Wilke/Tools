@@ -16,10 +16,12 @@ GSM=gs_mitigate
 SCT=shortcut
 
 EXECS=$(SSD)/stack_starvation $(TFD)/text_fault $(I3D)/int3_probe $(I3D)/trivial_int3 \
-	$(P3D)/print_cr3_static $(GPD)/getppid $(POLLD)/poller \
+	$(P3D)/print_cr3_static $(GPD)/getppid_classic $(POLLD)/poller \
 	$(ECO)/client_RW $(ECO)/server_RW $(ECO)/client_SR $(ECO)/server_SR \
 	$(ELO)/elevate_lower $(GSM)/gs_mitigate $(DBP)/db_probe $(DBP)/db_probe_local $(DBP)/test \
 	$(DBP)/db_probe_reg $(CLK)/clock $(SCT)/shortcut_test
+
+# EXECS +=  $(GPD)/getppid $(GPD)/getppid_kernel_headers
 
 # You should be able to run 'make' in this dir, this just invokes the parent
 # makefile just so we can make use of the inherited variables.
@@ -55,6 +57,12 @@ $(POLLD)/poller: $(POLLD)/poller.c | $(DEPENDENCY_LIBS)
 	$(CC) $(CFLAGS) -o $@ $^ $(SYMLIB_LINK) -I $(SYMLIB_INCLUDE_DIR)
 
 $(GPD)/getppid: $(GPD)/getppid.c | $(DEPENDENCY_LIBS)
+	$(CC) $(CFLAGS) -o $@ $^ $(SYMLIB_LINK) -I $(SYMLIB_INCLUDE_DIR) $(DYNSYMS_LINK)
+
+$(GPD)/getppid_kernel_headers: $(GPD)/getppid_kernel_headers.c | $(DEPENDENCY_LIBS)
+	$(CC) $(CFLAGS) -o $@ $^ $(SYMLIB_LINK) -I $(SYMLIB_INCLUDE_DIR) -I ../../linux/include -nostdinc -D__KERNEL__ $(DYNSYMS_LINK)
+
+$(GPD)/getppid_classic: $(GPD)/getppid_classic.c | $(DEPENDENCY_LIBS)
 	$(CC) $(CFLAGS) -o $@ $^ $(SYMLIB_LINK) -I $(SYMLIB_INCLUDE_DIR)
 
 $(P3D)/print_cr3_static: $(P3D)/print_cr3_static.c | $(DEPENDENCY_LIBS)
